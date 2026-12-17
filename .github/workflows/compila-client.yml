@@ -1,0 +1,21 @@
+name: Compila client personalizzato
+
+on:
+  workflow_dispatch:
+    inputs:
+      solo_windows:
+        description: "Solo Windows (togli la spunta per compilare anche macOS e Linux)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  compila:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "client"
+      solo-windows: ${{ inputs.solo_windows }}
